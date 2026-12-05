@@ -1,14 +1,20 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   home.username = "hangocdinh";
   home.homeDirectory = "/home/hangocdinh";
   
   imports = [
+    inputs.nixvim.homeModules.nixvim
+
     ./modules/emacs.nix
     ./modules/wezterm.nix
     ./modules/zsh.nix
     ./modules/qtile.nix
+    ./modules/fish.nix
+    ./modules/zoxide.nix
+    ./modules/starship.nix
+    ./modules/neovim.nix
   ];
   
   home.stateVersion = "24.05";
@@ -27,11 +33,10 @@
     grim
     krita
     protonplus
+    btop
+    zellij
+    ungoogled-chromium
   ];
-  
-  home.sessionVariables = {
-    EDITOR = "emacs";
-  };
   
   programs.emacs = {
     enable = true;
@@ -43,12 +48,6 @@
 
   services.flameshot = {
     enable = true;
-    settings = {
-      General = {
-        useGrimAdapter = true;
-        disabledGrimWarning = true;
-      };
-    };
   };
   
   programs.home-manager.enable = true;

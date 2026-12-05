@@ -11,19 +11,26 @@
       url = "github:nix-community/nixos-apple-silicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
+
+    nixvim = {
+      url = "github:nix-community/nixvim";
+    };
+
     self = {
       submodules = true;
     };
   };
   
-
   outputs = inputs@{ self, nixpkgs, ... }:
     let 
       commonModules = [
         ./common.nix
         inputs.home-manager.nixosModules.default
-       ];
+
+	{
+	  home-manager.extraSpecialArgs = { inherit inputs; };
+	}
+      ];
     in {
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {

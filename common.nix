@@ -87,6 +87,7 @@
     extraGroups = [ "wheel" "libvirtd" ];
   };
   
+  home-manager.backupFileExtension = "backup";
   home-manager.users.hangocdinh = import ./home.nix;
   
   system.stateVersion = "25.11";
