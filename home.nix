@@ -3,7 +3,7 @@
 {
   home.username = "hangocdinh";
   home.homeDirectory = "/home/hangocdinh";
-  
+
   imports = [
     inputs.nixvim.homeModules.nixvim
 
@@ -16,11 +16,11 @@
     ./modules/starship.nix
     ./modules/neovim.nix
   ];
-  
+
   home.stateVersion = "24.05";
-  
+
   fonts.fontconfig.enable = true;
-  
+
   home.packages = with pkgs; [
     pkgs.nerd-fonts.hack    
     eza
@@ -36,8 +36,9 @@
     btop
     zellij
     ungoogled-chromium
+    fzf
   ];
-  
+
   programs.emacs = {
     enable = true;
     package = pkgs.emacs-pgtk;
@@ -49,6 +50,6 @@
   services.flameshot = {
     enable = true;
   };
-  
+
   programs.home-manager.enable = true;
 }

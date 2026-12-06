@@ -20,16 +20,16 @@
       submodules = true;
     };
   };
-  
+
   outputs = inputs@{ self, nixpkgs, ... }:
     let 
       commonModules = [
         ./common.nix
         inputs.home-manager.nixosModules.default
 
-	{
-	  home-manager.extraSpecialArgs = { inherit inputs; };
-	}
+        {
+          home-manager.extraSpecialArgs = { inherit inputs; };
+        }
       ];
     in {
       nixosConfigurations = {
@@ -39,7 +39,7 @@
             ./hosts/desktop/configuration.nix 
           ] ++ commonModules;
         };
-        
+
         mac = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
