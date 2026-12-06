@@ -12,17 +12,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-      url = "github:nix-community/nixvim";
-    };
+    nixvim.url = "github:nix-community/nixvim";
 
-    self = {
-      submodules = true;
-    };
+    utils.url = "github:numtide/flake-utils";
+
+    self.submodules = true;
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }:
-    let 
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      utils,
+      ...
+    }:
+    let
       commonModules = [
         ./common.nix
         inputs.home-manager.nixosModules.default
@@ -31,13 +35,29 @@
           home-manager.extraSpecialArgs = { inherit inputs; };
         }
       ];
-    in {
+    in
+    utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          packages = with pkgs; [
+            nixd
+            nixfmt
+          ];
+        };
+      }
+    )
+    // {
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            ./hosts/desktop/configuration.nix 
-          ] ++ commonModules;
+            ./hosts/desktop/configuration.nix
+          ]
+          ++ commonModules;
         };
 
         mac = nixpkgs.lib.nixosSystem {
@@ -45,7 +65,8 @@
           modules = [
             ./hosts/mac/configuration.nix
             inputs.nixos-apple-silicon.nixosModules.default
-          ] ++ commonModules;
+          ]
+          ++ commonModules;
         };
       };
     };

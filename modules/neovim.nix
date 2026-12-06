@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   programs.nixvim = {
@@ -19,11 +24,6 @@
     };
 
     opts = {
-      expandtab = true;
-      tabstop = 4;
-      shiftwidth = 4;
-      softtabstop = 4;
-
       number = true;
       relativenumber = true;
 
@@ -32,6 +32,12 @@
 
       breakindent = true;
       undofile = true;
+
+      expandtab = true;
+      shiftwidth = 2;
+      tabstop = 2;
+      smartindent = true;
+      shiftround = true;
 
       ignorecase = true;
       smartcase = true;
@@ -93,6 +99,66 @@
         mode = "n";
         action.__raw = ''
           function()
+            require("telescope.builtin").lsp_document_symbols()
+          end
+        '';
+        options.desc = "Grep LSP document symbols";
+      }
+      {
+        key = "<leader>gw";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").lsp_document_symbols()
+          end
+        '';
+        options.desc = "Grep LSP workspace symbols";
+      }
+      {
+        key = "<leader>gr";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").lsp_references()
+          end
+        '';
+        options.desc = "Grep LSP references";
+      }
+      {
+        key = "<leader>gi";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").lsp_implementations()
+          end
+        '';
+        options.desc = "Grep LSP implementations";
+      }
+      {
+        key = "<leader>gd";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").diagnostics()
+          end
+        '';
+        options.desc = "Grep LSP diagnostics";
+      }
+      {
+        key = "<leader>gD";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").lsp_definitions()
+          end
+        '';
+        options.desc = "Grep LSP definitions";
+      }
+      {
+        key = "<leader>gS";
+        mode = "n";
+        action.__raw = ''
+          function()
             require("telescope.builtin").treesitter()
           end
         '';
@@ -109,6 +175,12 @@
         mode = "n";
         action = "<cmd>vsplit<CR>";
         options.desc = "Split vertically up";
+      }
+      {
+        key = "<leader>gg";
+        mode = "n";
+        action = "<cmd>LazyGit<CR>";
+        options.desc = "Open lazygit";
       }
 
       {
@@ -138,6 +210,12 @@
         key = "<C-l>";
         mode = "n";
         action = "<C-w>l";
+        options.desc = "Go to right window";
+      }
+      {
+        key = "<S-Tab>";
+        mode = "i";
+        action = "<C-f>";
         options.desc = "Go to right window";
       }
     ];
@@ -173,6 +251,7 @@
       web-devicons.enable = true;
       todo-comments.enable = true;
       gitsigns.enable = true;
+      lazygit.enable = true;
 
       noice = {
         enable = true;
@@ -210,6 +289,26 @@
 
       conform-nvim = {
         enable = true;
+
+        settings = {
+          formatters_by_ft = {
+            nix = [ "nixfmt" ];
+
+            bash = [ "shfmt" ];
+            sh = [ "shfmt" ];
+
+            c = [ "clang_format" ];
+            cpp = [ "clang_format" ];
+          };
+
+          format_on_save = {
+            timeout_ms = 500;
+            lsp_format = "fallback";
+          };
+
+          notify_on_error = true;
+          notify_no_formatters = false;
+        };
       };
 
       telescope = {
@@ -259,12 +358,31 @@
           python
           c
           cpp
+          rust
         ];
 
         settings = {
           highlight.enable = true;
+          folds.enable = true;
           indent.enable = true;
         };
+      };
+
+      treesitter-textobjects = {
+        enable = true;
+      };
+
+      lspconfig = {
+        enable = true;
+      };
+    };
+
+    lsp = {
+      servers = {
+        nixd.enable = true;
+        lua_ls.enable = true;
+        clangd.enable = true;
+        rust-analyzer.enable = true;
       };
     };
   };

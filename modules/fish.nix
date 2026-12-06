@@ -11,7 +11,7 @@
     };
 
     interactiveShellInit = ''
-	set -U fish_color_command green
+      set -U fish_color_command green
     '';
   };
 }
