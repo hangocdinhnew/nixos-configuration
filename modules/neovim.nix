@@ -109,7 +109,7 @@
         options.desc = "Grep LSP document symbols";
       }
       {
-        key = "<leader>gw";
+        key = "<leader>gS";
         mode = "n";
         action.__raw = ''
           function()
@@ -117,26 +117,6 @@
           end
         '';
         options.desc = "Grep LSP workspace symbols";
-      }
-      {
-        key = "<leader>gr";
-        mode = "n";
-        action.__raw = ''
-          function()
-            require("telescope.builtin").lsp_references()
-          end
-        '';
-        options.desc = "Grep LSP references";
-      }
-      {
-        key = "<leader>gi";
-        mode = "n";
-        action.__raw = ''
-          function()
-            require("telescope.builtin").lsp_implementations()
-          end
-        '';
-        options.desc = "Grep LSP implementations";
       }
       {
         key = "<leader>gd";
@@ -149,17 +129,7 @@
         options.desc = "Grep LSP diagnostics";
       }
       {
-        key = "<leader>gD";
-        mode = "n";
-        action.__raw = ''
-          function()
-            require("telescope.builtin").lsp_definitions()
-          end
-        '';
-        options.desc = "Grep LSP definitions";
-      }
-      {
-        key = "<leader>gS";
+        key = "<leader>gt";
         mode = "n";
         action.__raw = ''
           function()
@@ -191,7 +161,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            vim.lsp.buf.code_actions()
+            vim.lsp.buf.code_action()
           end
         '';
         options.desc = "Open code actions";
@@ -287,7 +257,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            vim.lsp.buf.definition()
+            require("telescope.builtin").lsp_definitions()
           end
         '';
         options.desc = "Go to definition";
@@ -307,7 +277,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            vim.lsp.buf.references()
+            require("telescope.builtin").lsp_references()
           end
         '';
         options.desc = "Go to references";
@@ -317,7 +287,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            vim.lsp.buf.implementation()
+            require("telescope.builtin").lsp_implementations()
           end
         '';
         options.desc = "Go to implementation";
@@ -327,7 +297,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            vim.lsp.buf.implementation()
+            require("telescope.builtin").lsp_type_definitions()
           end
         '';
         options.desc = "Go to type definition";
