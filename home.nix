@@ -45,6 +45,7 @@
     fzf
     nixd
     nixfmt
+    mpv
   ];
 
   programs.emacs = {
