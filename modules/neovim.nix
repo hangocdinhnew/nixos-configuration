@@ -109,7 +109,7 @@
         mode = "n";
         action.__raw = ''
           function()
-            require("telescope.builtin").lsp_document_symbols()
+            require("telescope.builtin").lsp_workspace_symbols()
           end
         '';
         options.desc = "Grep LSP workspace symbols";
@@ -168,13 +168,13 @@
         key = "<leader>sj";
         mode = "n";
         action = "<cmd>split<CR>";
-        options.desc = "Split horizontally right";
+        options.desc = "Split window horizontally";
       }
       {
         key = "<leader>sl";
         mode = "n";
         action = "<cmd>vsplit<CR>";
-        options.desc = "Split vertically up";
+        options.desc = "Split window vertically";
       }
       {
         key = "<leader>gg";
@@ -383,6 +383,7 @@
         lua_ls.enable = true;
         clangd.enable = true;
         rust-analyzer.enable = true;
+        neocmake.enable = true;
       };
     };
   };

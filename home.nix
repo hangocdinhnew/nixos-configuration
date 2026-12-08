@@ -37,6 +37,8 @@
     zellij
     ungoogled-chromium
     fzf
+    nixd
+    nixfmt
   ];
 
   programs.emacs = {
