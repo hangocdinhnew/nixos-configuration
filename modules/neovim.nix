@@ -79,7 +79,11 @@
         mode = "n";
         action.__raw = ''
           function()
-            require("telescope.builtin").buffers()
+            require("telescope.builtin").buffers({
+              sort_mru = true,
+              sort_lastused = true,
+              ignore_current_buffer = true
+            })
           end
         '';
         options.desc = "Switch buffers";
@@ -182,6 +186,66 @@
         action = "<cmd>LazyGit<CR>";
         options.desc = "Open lazygit";
       }
+      {
+        key = "<leader>ca";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.code_actions()
+          end
+        '';
+        options.desc = "Open code actions";
+      }
+      {
+        key = "<leader>rn";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.rename()
+          end
+        '';
+        options.desc = "Rename symbol";
+      }
+      {
+        key = "<leader>ff";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").find_files()
+          end
+        '';
+        options.desc = "Find files in workspace";
+      }
+      {
+        key = "<leader>fg";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").git_files()
+          end
+        '';
+        options.desc = "Find files in git";
+      }
+      {
+        key = "<leader>fr";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").oldfiles()
+          end
+        '';
+        options.desc = "Find files in git";
+      }
+      {
+        key = "<leader>fh";
+        mode = "n";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").help_tags()
+          end
+        '';
+        options.desc = "Search help";
+      }
 
       {
         key = "<Esc>";
@@ -217,6 +281,56 @@
         mode = "i";
         action = "<C-f>";
         options.desc = "Go to right window";
+      }
+      {
+        key = "gd";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.definition()
+          end
+        '';
+        options.desc = "Go to definition";
+      }
+      {
+        key = "gD";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.declaration()
+          end
+        '';
+        options.desc = "Go to declaration";
+      }
+      {
+        key = "gr";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.references()
+          end
+        '';
+        options.desc = "Go to references";
+      }
+      {
+        key = "gi";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.implementation()
+          end
+        '';
+        options.desc = "Go to implementation";
+      }
+      {
+        key = "gt";
+        mode = "n";
+        action.__raw = ''
+          function()
+            vim.lsp.buf.implementation()
+          end
+        '';
+        options.desc = "Go to type definition";
       }
     ];
 
