@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   home.username = "hangocdinh";
@@ -15,6 +20,7 @@
     ./modules/zoxide.nix
     ./modules/starship.nix
     ./modules/neovim.nix
+    ./modules/direnv.nix
   ];
 
   home.stateVersion = "24.05";
@@ -22,7 +28,7 @@
   fonts.fontconfig.enable = true;
 
   home.packages = with pkgs; [
-    pkgs.nerd-fonts.hack    
+    pkgs.nerd-fonts.hack
     eza
     git
     lazygit
