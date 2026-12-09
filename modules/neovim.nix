@@ -324,6 +324,19 @@
           end,
         },
       }
+
+      vim.api.nvim_create_autocmd("LspAttach", {
+          callback = function(ev)
+              local client = vim.lsp.get_client_by_id(ev.data.client_id)
+
+              if client and client.name == "racket_langserver" then
+                  vim.keymap.set("n", "K", vim.lsp.buf.hover, {
+                      buffer = ev.buf,
+                      desc = "LSP Hover"
+                  })
+              end
+          end,
+      })
     '';
 
     colorschemes.gruvbox.enable = true;
