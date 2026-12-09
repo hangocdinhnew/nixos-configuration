@@ -445,6 +445,7 @@
           rust
           cmake
           meson
+          racket
         ];
 
         settings = {
@@ -470,6 +471,7 @@
         clangd.enable = true;
         rust-analyzer.enable = true;
         neocmake.enable = true;
+        racket_langserver.enable = true;
       };
     };
   };
