@@ -443,6 +443,8 @@
           c
           cpp
           rust
+          cmake
+          meson
         ];
 
         settings = {
