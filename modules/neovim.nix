@@ -482,6 +482,7 @@
         nixd.enable = true;
         lua_ls.enable = true;
         clangd.enable = true;
+        pyright.enable = true;
         rust-analyzer.enable = true;
         neocmake.enable = true;
         racket_langserver.enable = true;

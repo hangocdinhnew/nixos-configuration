@@ -1,4 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -24,9 +30,10 @@
   services.xserver.enable = true;
   services.xserver.windowManager.qtile = {
     enable = true;
-    extraPackages = python3Packages: with python3Packages; [
-      qtile-extras
-    ];
+    extraPackages =
+      python3Packages: with python3Packages; [
+        qtile-extras
+      ];
   };
 
   services.pipewire = {
@@ -69,22 +76,39 @@
     enable = true;
     enableSSHSupport = true;
   };
+  programs.localsend.enable = true;
+  programs.localsend.openFirewall = true;
 
   services.openssh.enable = true;
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 80 443 ];
+    allowedTCPPorts = [
+      80
+      443
+    ];
     allowedUDPPortRanges = [
-      { from = 4000; to = 4007; }
-      { from = 8000; to = 8010; }
+      {
+        from = 4000;
+        to = 4007;
+      }
+      {
+        from = 8000;
+        to = 8010;
+      }
     ];
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   users.users.hangocdinh = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "libvirtd" ];
+    extraGroups = [
+      "wheel"
+      "libvirtd"
+    ];
   };
 
   home-manager.backupFileExtension = "backup";

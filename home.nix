@@ -48,7 +48,6 @@
     mpv
     jq
     fd
-    localsend
   ];
 
   programs.emacs = {
