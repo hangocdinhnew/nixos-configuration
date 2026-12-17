@@ -5,6 +5,19 @@
   ...
 }:
 
+let
+  treesitter-jai-grammar = pkgs.tree-sitter.buildGrammar {
+    language = "jai";
+    version = "0.0.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "constantitus";
+      repo = "tree-sitter-jai";
+      rev = "3f8ee754d6531a1672d9e36cd54e81580fcec02c";
+      hash = "sha256-rs9m0gLF73sHDnG32kx+FiMZ1E6wi39IuXTYr/SBOJU=";
+    };
+    meta.homepage = "https://github.com/NickTsaizer/jai-slop-sitter";
+  };
+in
 {
   programs.nixvim = {
     enable = true;
@@ -304,6 +317,8 @@
       }
     ];
 
+    extraPlugins = [ treesitter-jai-grammar ];
+
     extraConfigLua = ''
       vim.diagnostic.config {
         update_in_insert = false,
@@ -336,6 +351,12 @@
                   })
               end
           end,
+      })
+
+      vim.filetype.add({
+        extension = {
+          jai = "jai",
+        },
       })
     '';
 
@@ -396,6 +417,8 @@
 
             c = [ "clang_format" ];
             cpp = [ "clang_format" ];
+
+            jai = [ "jaifmt" ];
           };
 
           format_on_save = {
@@ -459,7 +482,10 @@
           cmake
           meson
           racket
+          treesitter-jai-grammar
         ];
+
+        languageRegister.jai = "jai";
 
         settings = {
           highlight.enable = true;
@@ -486,6 +512,42 @@
         rust-analyzer.enable = true;
         neocmake.enable = true;
         racket_langserver.enable = true;
+
+        zigscient = {
+          enable = true;
+          config = {
+            cmd = [
+              "${pkgs.zigscient.outPath}/bin/zigscient"
+            ];
+
+            filetypes = [
+              "zig"
+            ];
+
+            root_markers = [
+              "build.zig"
+              "main.zig"
+            ];
+          };
+        };
+
+        jailsp = {
+          enable = true;
+          config = {
+            cmd = [
+              "jailsp"
+            ];
+
+            filetypes = [
+              "jai"
+            ];
+
+            root_markers = [
+              "first.jai"
+              "build.jai"
+            ];
+          };
+        };
       };
     };
   };

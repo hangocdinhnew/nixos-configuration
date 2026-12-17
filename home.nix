@@ -43,11 +43,22 @@
     zellij
     ungoogled-chromium
     fzf
-    nixd
-    nixfmt
     mpv
     jq
     fd
+
+    shfmt
+
+    nixd
+    nixfmt
+
+    lua-language-server
+    clang-tools
+    rust-analyzer
+    neocmakelsp
+    pyright
+
+    zigscient
   ];
 
   programs.emacs = {
